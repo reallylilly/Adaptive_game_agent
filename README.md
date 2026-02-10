@@ -6,4 +6,8 @@ Simple design choices to imply behaviors in the agent, who serves as the opponen
 - Adjustments to strategy based on momentum
 - Shifts in posture depending on performance
 
-The opponent should feel predictive, adaptive, and responsive.
+The agent should feel predictive, adaptive, and responsive.
+- It perceives ball position, velocity, score, player tendencies, momentum (streaks)
+- It maintains internal state, memory of past hits, current behavioral mode, performance context
+- It decides where to position, how aggressively to behave, when to tighten or relax
+- It acts, moving the paddle accordingly, without human input
