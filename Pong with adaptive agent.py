@@ -101,7 +101,7 @@ class PongGame:
         pygame.display.set_caption("Pong Game")
         self.clock = pygame.time.Clock()
 
-        # Create game objects
+        # create game objects
         self.left_paddle = Paddle(
             30, SCREEN_HEIGHT // 2 - PADDLE_HEIGHT // 2)
         self.right_paddle = Paddle(
@@ -109,20 +109,20 @@ class PongGame:
             SCREEN_HEIGHT // 2 - PADDLE_HEIGHT // 2)
         self.ball = Ball()
 
-        # Scores
+        # scores
         self.left_score = 0
         self.right_score = 0
         self.player_streak = 0
 
-        # --- agent memory ---
+        # agent memory 
         self.player_hit_history = []
         self.font = pygame.font.Font(None, 74)
         self.small_font = pygame.font.Font(None, 36)
 
-        # Game state
+        # game state
         self.game_state = "menu" # "menu", "playing", "paused"
         
-        # --- AI personality ---
+        # AI personality
         self.ai_mode = "adaptive"
     
     def handle_collision(self):
@@ -143,7 +143,7 @@ class PongGame:
 
                 self.ball.speed_y += hit_pos * 2
                 
-                # --- agent observes player behavior ---
+                # agent observes player behavior
                 self.player_hit_history.append(self.ball.rect.centery)
                 
             # prevent infinite growth
@@ -173,7 +173,7 @@ class PongGame:
 
 
     def check_scoring(self):
-        # Check if ball went off screen
+        # check if ball went off screen
         if self.ball.rect.left <= 0:
             self.right_score += 1
             self.ball.reset_ball()
@@ -198,11 +198,11 @@ class PongGame:
 
     def update_ai(self, dt):
 
-        # --- uh oh mode ---
+        # aggressive mode
         if self.player_streak >= 3:
             self.ai_mode = "aggressive"
         
-        # --- dynamic personality switching ---
+        # dynamic personality switching
         score_diff = self.right_score - self.left_score
             
         if score_diff < -2:
@@ -229,7 +229,7 @@ class PongGame:
 
         paddle_center = self.right_paddle.rect.centery
 
-        # --- adaptive positioning based on player tendencies ---
+        # adaptive positioning based on player tendencies
         if len(self.player_hit_history) > 10:
             
             avg_hit = sum(self.player_hit_history) / len(self.player_hit_history)
@@ -277,7 +277,7 @@ class PongGame:
     def draw_game(self):
         self.screen.fill(BLACK)
 
-        # Draw cener line
+        # draw cener line
         for i in range(0, SCREEN_HEIGHT, 20):
             if i % 40 == 0:
                 pygame.draw.rect(
@@ -285,12 +285,12 @@ class PongGame:
                     WHITE,
                     (SCREEN_WIDTH // 2 - 2, i, 4, 10))
 
-        # Draw paddles and ball
+        # draw paddles and ball
         self.left_paddle.draw(self.screen)
         self.right_paddle.draw(self.screen)
         self.ball.draw(self.screen)
 
-        # Draw scores
+        # draw scores
         left_score_text = self.font.render(
             str(self.left_score), True, WHITE)
         right_score_text = self.font.render(
@@ -302,7 +302,7 @@ class PongGame:
             (3 * SCREEN_WIDTH // 4 - right_score_text.get_width(),
                 50))
 
-        # Draw instructions
+        # draw instructions
         instructions_text = self.small_font.render(
             "Press ESC for menu, R to restart", True, GRAY)
 
